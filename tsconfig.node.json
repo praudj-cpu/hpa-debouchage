@@ -2,9 +2,7 @@
   "compilerOptions": {
     "composite": true,
     "skipLibCheck": true,
-    "noEmit": false,
-    "emitDeclarationOnly": true,
-    "declaration": true,
+    "outDir": "./dist-node",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
