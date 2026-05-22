@@ -19,13 +19,13 @@ const pages = pagesData as unknown as PagesMap;
 function renderPage(page: PageData) {
   switch (page.category) {
     case "home":
-      return <HomePage page={page} />;
+      return <HomePage page={page} pages={pages} />;
     case "service-wc":
     case "service-evier":
     case "service-canalisation-dept":
     case "service-wc-dept":
     case "service-evier-dept":
-      return <ServicePage page={page} />;
+      return <ServicePage page={page} pages={pages} />;
     case "city-canalisation":
     case "city-wc":
     case "city-evier":
@@ -39,7 +39,7 @@ function renderPage(page: PageData) {
     case "department":
       return <DepartmentPage page={page} pages={pages} />;
     default:
-      return <ServicePage page={page} />;
+      return <ServicePage page={page} pages={pages} />;
   }
 }
 

@@ -1,15 +1,21 @@
-import type { PageData } from "../types";
+import type { PageData, PagesMap } from "../types";
 import Seo from "../components/Seo";
 import Hero from "../components/Hero";
 import CTASection from "../components/CTASection";
 import ProseContent from "../components/ProseContent";
 import Gallery from "../components/Gallery";
+import MaillageList from "../components/MaillageList";
 
 /**
- * Home page — hero is decorative (kept short, brand-only) and the body is the
- * full WordPress copy injected verbatim by ProseContent.
+ * Home page — original WordPress body verbatim + maillage to all canalisation cities.
  */
-export default function HomePage({ page }: { page: PageData }) {
+export default function HomePage({
+  page,
+  pages,
+}: {
+  page: PageData;
+  pages: PagesMap;
+}) {
   return (
     <>
       <Seo page={page} />
@@ -20,6 +26,7 @@ export default function HomePage({ page }: { page: PageData }) {
       />
       <ProseContent page={page} />
       <Gallery images={page.images} />
+      <MaillageList service="canalisation" pages={pages} />
       <CTASection />
     </>
   );

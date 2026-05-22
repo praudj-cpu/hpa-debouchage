@@ -7,14 +7,8 @@ import SisterServices from "../components/SisterServices";
 import { MapPin, Phone } from "lucide-react";
 
 /**
- * Page for a city-specific service (e.g. Debouchage Canalisation Nanterre 92000).
- *
- * Renders verbatim:
- *  - the original WordPress H1 (from #section-banner)
- *  - the original WordPress meta description as subtitle
- *  - the FULL content_html from the WP sections
- *  - the maillage section (links to all sibling cities for same service)
- *  - the sister services (links to Canalisation/WC/Évier for the SAME city)
+ * City × service page (e.g. /debouchage-canalisation-nanterre-92000/).
+ * Renders : SEO + hero + verbatim WP content + sister services + ALL 36 cities maillage.
  */
 export default function CityServicePage({
   page,
@@ -62,7 +56,7 @@ export default function CityServicePage({
 
       <SisterServices slug={page.slug} pages={pages} />
 
-      <MaillageList html={page.maillage_html} />
+      <MaillageList currentSlug={page.slug} pages={pages} />
 
       <CTASection title="Besoin d'un déboucheur ? Appelez-nous." />
     </>
