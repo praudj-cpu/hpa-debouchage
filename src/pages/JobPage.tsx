@@ -13,7 +13,7 @@ export default function JobPage({ page }: { page: PageData }) {
           {page.title.replace(/\s*-\s*HPA.*$/i, "")}
         </h1>
         {page.meta_description && (
-          <p className="mt-4 text-lg text-ink-600 max-w-2xl">{page.meta_description}</p>
+          <p className="mt-4 text-lg text-ink-600 max-w-3xl">{page.meta_description}</p>
         )}
       </section>
       <ProseContent page={page} />
