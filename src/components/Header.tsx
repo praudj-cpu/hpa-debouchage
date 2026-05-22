@@ -3,10 +3,11 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, Phone, X } from "lucide-react";
 
 const NAV = [
-  { label: "Débouchage Canalisation", to: "/" },
-  { label: "Débouchage WC", to: "/debouchage-wc/" },
-  { label: "Débouchage Évier", to: "/debouchage-evier/" },
+  { label: "Canalisation", to: "/" },
+  { label: "WC", to: "/debouchage-wc/" },
+  { label: "Évier", to: "/debouchage-evier/" },
   { label: "Hauts-de-Seine 92", to: "/debouchage-canalisation-92-hauts-de-seine/" },
+  { label: "Toutes nos villes", to: "/toutes-nos-villes/" },
   { label: "Contact", to: "/contact/" },
 ];
 

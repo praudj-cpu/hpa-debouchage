@@ -11,6 +11,7 @@ import ContactPage from "./pages/ContactPage";
 import LegalPage from "./pages/LegalPage";
 import JobPage from "./pages/JobPage";
 import DepartmentPage from "./pages/DepartmentPage";
+import AllCitiesPage from "./pages/AllCitiesPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 const pages = pagesData as unknown as PagesMap;
@@ -58,6 +59,7 @@ export default function App() {
           {allPages.map((p) => (
             <Route key={p.slug} path={p.route} element={renderPage(p)} />
           ))}
+          <Route path="/toutes-nos-villes/" element={<AllCitiesPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
