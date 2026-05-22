@@ -28,7 +28,7 @@ function renderPage(page: PageData) {
     case "city-canalisation":
     case "city-wc":
     case "city-evier":
-      return <CityServicePage page={page} />;
+      return <CityServicePage page={page} pages={pages} />;
     case "contact":
       return <ContactPage page={page} />;
     case "legal":
@@ -49,8 +49,6 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  // Build one <Route> per page, using the exact route path from the JSON
-  // (i.e. exact same URLs as the original WordPress site).
   const allPages = Object.values(pages);
   return (
     <>

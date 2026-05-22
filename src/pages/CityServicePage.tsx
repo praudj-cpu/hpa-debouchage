@@ -1,16 +1,29 @@
-import type { PageData } from "../types";
+import type { PageData, PagesMap } from "../types";
 import Seo from "../components/Seo";
 import CTASection from "../components/CTASection";
 import ProseContent from "../components/ProseContent";
+import MaillageList from "../components/MaillageList";
+import SisterServices from "../components/SisterServices";
 import { MapPin, Phone } from "lucide-react";
 
 /**
  * Page for a city-specific service (e.g. Debouchage Canalisation Nanterre 92000).
  *
- * We DO NOT invent any copy. The hero displays the original page title and meta
- * description, and the body is the verbatim content_html scraped from WordPress.
+ * Renders verbatim:
+ *  - the original WordPress H1 (from #section-banner)
+ *  - the original WordPress meta description as subtitle
+ *  - the FULL content_html from the WP sections
+ *  - the maillage section (links to all sibling cities for same service)
+ *  - the sister services (links to Canalisation/WC/Évier for the SAME city)
  */
-export default function CityServicePage({ page }: { page: PageData }) {
+export default function CityServicePage({
+  page,
+  pages,
+}: {
+  page: PageData;
+  pages: PagesMap;
+}) {
+  const heroTitle = page.h1 || page.title.replace(/\s*,?\s*Agréé Assurance.*$/i, "").trim();
   const cityHint = parseCityHint(page.slug);
 
   return (
@@ -24,9 +37,14 @@ export default function CityServicePage({ page }: { page: PageData }) {
             </div>
           )}
           <h1 className="font-display text-4xl md:text-5xl font-extrabold leading-tight text-ink-900 max-w-3xl">
-            {page.title.replace(/\s*,?\s*Agréé Assurance.*$/i, "").trim()}
+            {heroTitle}
           </h1>
-          {page.meta_description && (
+          {page.intro && (
+            <p className="mt-5 text-lg text-ink-600 leading-relaxed max-w-3xl">
+              {page.intro}
+            </p>
+          )}
+          {!page.intro && page.meta_description && (
             <p className="mt-5 text-lg text-ink-600 leading-relaxed max-w-3xl">
               {page.meta_description}
             </p>
@@ -41,6 +59,10 @@ export default function CityServicePage({ page }: { page: PageData }) {
       </section>
 
       <ProseContent page={page} />
+
+      <SisterServices slug={page.slug} pages={pages} />
+
+      <MaillageList html={page.maillage_html} />
 
       <CTASection title="Besoin d'un déboucheur ? Appelez-nous." />
     </>

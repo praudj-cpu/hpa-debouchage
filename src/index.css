@@ -44,4 +44,29 @@
   .prose-clean ol { @apply my-4 list-decimal pl-6 space-y-2 text-ink-700; }
   .prose-clean a  { @apply text-brand-700 underline underline-offset-2 hover:text-brand-800; }
   .prose-clean strong { @apply font-semibold text-ink-900; }
+  .prose-clean .wp-section { @apply block; }
+  .prose-clean .wp-section + .wp-section { @apply mt-12 pt-12 border-t border-ink-100; }
+
+  /* Maillage list (links to sibling pages) */
+  .maillage h2 {
+    @apply text-2xl md:text-3xl font-display font-bold text-ink-900 mb-6 text-center;
+  }
+  .maillage .maillage-list {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0;
+  }
+  .maillage .maillage-list li {
+    @apply block;
+  }
+  .maillage .maillage-list li::before {
+    content: none;
+  }
+  .maillage .maillage-list a {
+    @apply flex items-center gap-2 rounded-2xl bg-white ring-1 ring-ink-100
+           px-4 py-3 text-sm text-ink-700 no-underline shadow-soft
+           hover:ring-brand-300 hover:bg-brand-50/40 hover:text-brand-700 transition;
+  }
+  .maillage .maillage-list a::before {
+    content: "›";
+    @apply text-brand-500 font-bold;
+  }
 }
